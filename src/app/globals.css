@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* sıcak kahve – bej palet */
+  --color-ivory: #f1ece6;
+  --color-paper: #f8f5f1;
+  --color-stone: #e4dbd1;
+  --color-ink: #33251c;
+  --color-muted: #7a6a5d;
+  --color-line: #d9ccbf;
+  --color-bronze: #a8743f;
+  --color-bronze-light: #d9a35f;
+  --color-accent: #d39a4a;
+  --color-whatsapp: #25d366;
+
+  --font-sans: var(--font-jost);
+  --font-heading: var(--font-jost);
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+/* küçük büyük harf etiketler */
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* başlıklar: ince, büyük harf, sıkı satır aralığı */
+.font-heading {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 1.05;
+}
+
+/* ---------- kaydırma animasyonları ---------- */
+.reveal {
+  transition:
+    opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 40px), 0);
+}
+.reveal-zoom {
+  transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal:not(.is-in) .reveal-zoom {
+  transform: scale(1.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-zoom {
+    transition: none !important;
+  }
+  .js .reveal:not(.is-in),
+  .js .reveal:not(.is-in) .reveal-zoom {
+    opacity: 1;
+    transform: none;
+  }
+}
