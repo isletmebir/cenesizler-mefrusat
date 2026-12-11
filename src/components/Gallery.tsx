@@ -5,13 +5,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryImage } from "@/data/gallery";
 import { Reveal } from "./motion";
 
+// Oklar: telefonda fotoğrafın üstünde de seçilebilsin diye yarı saydam yuvarlak zemin
+const arrow =
+  "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-xl text-white/90 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white sm:h-14 sm:w-14 sm:bg-transparent sm:text-3xl sm:backdrop-blur-none";
+
 export default function Gallery({ images }: { images: GalleryImage[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  // geçiş yönü: 1 sonraki (sağdan gelir), -1 önceki (soldan gelir), 0 ilk açılış
+  const [dir, setDir] = useState<1 | -1 | 0>(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
 
   const go = useCallback(
-    (dir: 1 | -1) => setOpen((i) => (i === null ? i : (i + dir + images.length) % images.length)),
+    (d: 1 | -1) => {
+      setDir(d);
+      setOpen((i) => (i === null ? i : (i + d + images.length) % images.length));
+    },
     [images.length],
   );
 
@@ -47,7 +56,10 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
             <Reveal delay={(i % 3) * 90}>
               <button
                 type="button"
-                onClick={() => setOpen(i)}
+                onClick={() => {
+                  setDir(0);
+                  setOpen(i);
+                }}
                 className="group relative block aspect-[4/5] w-full overflow-hidden bg-stone"
                 aria-label={`${img.alt} — büyüt`}
               >
@@ -80,13 +92,13 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
         {current && (
           <div className="relative flex h-full w-full items-center justify-center p-4 sm:p-16" onClick={(e) => e.target === e.currentTarget && setOpen(null)}>
             <Image
-              key={current.src}
+              key={`${current.src}-${dir}`}
               src={current.src}
               alt={current.alt}
               width={current.width}
               height={current.height}
               sizes="100vw"
-              className="max-h-full w-auto max-w-full object-contain"
+              className={`max-h-full w-auto max-w-full object-contain ${dir === 1 ? "lb-next" : dir === -1 ? "lb-prev" : "lb-open"}`}
             />
             <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm tracking-[0.1em] text-white/70">
               {open! + 1} / {images.length}
@@ -96,10 +108,10 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
             </button>
             {images.length > 1 && (
               <>
-                <button type="button" onClick={() => go(-1)} className="absolute left-2 top-1/2 hidden -translate-y-1/2 p-4 text-3xl text-white/70 hover:text-white sm:block" aria-label="Önceki fotoğraf">
+                <button type="button" onClick={() => go(-1)} className={`${arrow} left-2 sm:left-4`} aria-label="Önceki fotoğraf">
                   ←
                 </button>
-                <button type="button" onClick={() => go(1)} className="absolute right-2 top-1/2 hidden -translate-y-1/2 p-4 text-3xl text-white/70 hover:text-white sm:block" aria-label="Sonraki fotoğraf">
+                <button type="button" onClick={() => go(1)} className={`${arrow} right-2 sm:right-4`} aria-label="Sonraki fotoğraf">
                   →
                 </button>
               </>
