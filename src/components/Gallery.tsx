@@ -91,18 +91,25 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
       >
         {current && (
           <div className="relative flex h-full w-full items-center justify-center p-4 sm:p-16" onClick={(e) => e.target === e.currentTarget && setOpen(null)}>
-            <Image
+            <figure
               key={`${current.src}-${dir}`}
-              src={current.src}
-              alt={current.alt}
-              width={current.width}
-              height={current.height}
-              sizes="100vw"
-              className={`max-h-full w-auto max-w-full object-contain ${dir === 1 ? "lb-next" : dir === -1 ? "lb-prev" : "lb-open"}`}
-            />
-            <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm tracking-[0.1em] text-white/70">
-              {open! + 1} / {images.length}
-            </p>
+              className={`flex h-full max-w-full flex-col items-center justify-center ${dir === 1 ? "lb-next" : dir === -1 ? "lb-prev" : "lb-open"}`}
+            >
+              <Image
+                src={current.src}
+                alt={current.alt}
+                width={current.width}
+                height={current.height}
+                sizes="100vw"
+                className="min-h-0 w-auto max-w-full shrink object-contain"
+              />
+              <figcaption className="mt-3 flex shrink-0 items-baseline gap-3 text-center text-[13px] text-white/75">
+                <span>{current.alt}</span>
+                <span className="text-xs tracking-[0.1em] text-white/45">
+                  {open! + 1} / {images.length}
+                </span>
+              </figcaption>
+            </figure>
             <button type="button" onClick={() => setOpen(null)} className="absolute top-4 right-4 p-3 text-3xl leading-none text-white/80 hover:text-white" aria-label="Kapat">
               ×
             </button>
