@@ -17,7 +17,7 @@ Next.js ile yapılmış, GitHub Pages'te yayınlanan statik site.
 | Site fotoğrafları                     | `src/assets/images/`            |
 
 Galeri fotoğrafları dosya adına göre sıralanır (`01-`, `02-` … ile sıra verebilirsiniz) ve
-dosya adı açıklama olarak kullanılır. Telefon fotoğrafları büyük olur; yüklemeden önce
+açıklamalar aynı klasördeki `aciklamalar.json` dosyasına yazılır (yoksa dosya adı kullanılır). Telefon fotoğrafları büyük olur; yüklemeden önce
 uzun kenarı 2000 piksele küçültmeniz sayfanın hızlı açılmasını sağlar.
 
 ## Alan adı bağlama

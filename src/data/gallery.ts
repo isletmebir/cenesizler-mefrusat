@@ -5,7 +5,9 @@ import path from "node:path";
 /**
  * Galeri fotoğrafları: public/galeri klasörüne atılan her .jpg / .png / .webp
  * dosyası derleme sırasında otomatik olarak galeriye eklenir.
- * Dosya adı açıklama olarak kullanılır: "salon-tul-perde.jpg" → "Salon tül perde".
+ * Açıklamalar aynı klasördeki aciklamalar.json dosyasından okunur
+ * ({ "dosya-adi.jpg": "Açıklama" }); orada yoksa dosya adından üretilir:
+ * "salon-perde.jpg" → "Salon perde".
  * Sıralama dosya adına göredir; başa "01-", "02-" gibi numara koyarak sırayı belirleyebilirsiniz.
  */
 export type GalleryImage = { src: string; width: number; height: number; alt: string };
@@ -73,8 +75,15 @@ function altFromName(name: string) {
   return base.charAt(0).toLocaleUpperCase("tr") + base.slice(1);
 }
 
+function captions(): Record<string, string> {
+  const file = path.join(DIR, "aciklamalar.json");
+  if (!fs.existsSync(file)) return {};
+  return JSON.parse(fs.readFileSync(file, "utf-8"));
+}
+
 function load(): GalleryImage[] {
   if (!fs.existsSync(DIR)) return [];
+  const names = captions();
   return fs
     .readdirSync(DIR)
     .filter((f) => EXT.test(f))
@@ -83,7 +92,7 @@ function load(): GalleryImage[] {
       const size = imageSize(path.join(DIR, f));
       if (!size) return [];
       // next/image, public/ içindeki dosyalara basePath'i kendisi eklemez
-      return [{ src: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/galeri/${encodeURIComponent(f)}`, ...size, alt: altFromName(f) }];
+      return [{ src: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/galeri/${encodeURIComponent(f)}`, ...size, alt: names[f] ?? altFromName(f) }];
     });
 }
 
