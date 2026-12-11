@@ -41,23 +41,22 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <>
-      <ul className="columns-2 gap-3 sm:gap-5 lg:columns-3">
+      <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {images.map((img, i) => (
-          <li key={img.src} className="mb-3 break-inside-avoid sm:mb-5">
+          <li key={img.src}>
             <Reveal delay={(i % 3) * 90}>
               <button
                 type="button"
                 onClick={() => setOpen(i)}
-                className="group relative block w-full overflow-hidden bg-stone"
+                className="group relative block aspect-[4/5] w-full overflow-hidden bg-stone"
                 aria-label={`${img.alt} — büyüt`}
               >
                 <Image
                   src={img.src}
                   alt={img.alt}
-                  width={img.width}
-                  height={img.height}
+                  fill
                   sizes="(min-width: 1024px) 33vw, 50vw"
-                  className="reveal-zoom h-auto w-full transition-[filter] duration-500 group-hover:brightness-90"
+                  className="reveal-zoom object-cover transition-[filter] duration-500 group-hover:brightness-90"
                 />
               </button>
             </Reveal>
